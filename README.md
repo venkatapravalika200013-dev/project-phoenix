@@ -29,7 +29,7 @@ Project Phoenix is a complete AWS infrastructure simulation project demonstratin
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                        AWS Region (ap-south-1)              │
+│                        AWS Region (ap-southeast-2)              │
 ├─────────────────────────────────────────────────────────────┤
 │                                                               │
 │  ┌──────────────────────────────────────────────────────┐   │
@@ -157,7 +157,7 @@ cd project-phoenix
 ### Step 2: Configure Variables
 Create `terraform.tfvars` with your values:
 ```hcl
-aws_region       = "ap-south-1"
+aws_region       = "ap-southeast-2"
 vpc_cidr          = "10.0.0.0/16"
 instance_type     = "t3.micro"
 db_instance_type  = "db.t3.micro"
@@ -195,7 +195,7 @@ Example outputs:
 ec2_public_ip = "52.xxx.xxx.xxx"
 ec2_ssh_command = "ssh -i ~/.ssh/phoenix-key.pem ubuntu@52.xxx.xxx.xxx"
 ec2_vnc_connection = "52.xxx.xxx.xxx:5901"
-rds_endpoint = "phoenix-postgres-db.xxxxx.ap-south-1.rds.amazonaws.com:5432"
+rds_endpoint = "phoenix-postgres-db.xxxxx.ap-southeast-2.rds.amazonaws.com:5432"
 ```
 
 ---
