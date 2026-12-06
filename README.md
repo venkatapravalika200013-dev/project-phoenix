@@ -104,7 +104,7 @@ Project Phoenix is a complete AWS infrastructure simulation project demonstratin
 - Backup: 7-day retention, automated snapshots
 - Logging: CloudWatch Logs export enabled
 - Security: VPC security group, no public access
-- Multi-AZ capable for high availability
+- Deployment: Single-AZ (cost-optimized for AWS Free Tier)
 
 ### 4. **Storage (S3)**
 - Versioning enabled for data protection
