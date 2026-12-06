@@ -42,7 +42,7 @@ Project Phoenix is a complete AWS infrastructure simulation project demonstratin
 │  │  │ ┌───────────┐   │    │ ┌─────────────────────┐ │ │   │
 │  │  │ │   EC2     │   │    │ │   RDS PostgreSQL    │ │ │   │
 │  │  │ │ t3.micro  │   │    │ │ db.t3.micro         │ │ │   │
-│  │  │ │           │   │    │ │ (Multi-AZ Backup)   │ │ │   │
+│  │  │ │           │   │    │ │ (Single-AZ/ Multi -AZ Ready))   │ │ │   │
 │  │  │ │ XFCE/VNC  │   │    │ │ 7-day retention     │ │ │   │
 │  │  │ │ Docker    │   │    │ │ Encrypted Storage   │ │ │   │
 │  │  │ │ Terraform │   │    │ │ CloudWatch Logs     │ │ │   │
