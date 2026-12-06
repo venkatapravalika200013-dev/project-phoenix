@@ -397,3 +397,55 @@ data "aws_ami" "ubuntu" {
 }
 
 data "aws_caller_identity" "current" {}
+
+
+# ============================================
+# 9. TERRAFORM-MANAGED IAM DEPLOY USER
+# ============================================
+
+resource "aws_iam_user" "phoenix_deploy_user" {
+  name = "phoenix-terraform-deployer"
+  path = "/system/"
+
+  tags = {
+    Name = "phoenix-terraform-deployer"
+  }
+}
+
+resource "aws_iam_user_policy" "phoenix_deploy_policy" {
+  name = "ProjectPhoenixDeployPolicy"
+  user = aws_iam_user.phoenix_deploy_user.name
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "ProjectPhoenixInfra"
+        Effect = "Allow"
+        Action = [
+          "ec2:*",
+          "rds:*",
+          "s3:*",
+          "sns:*",
+          "cloudwatch:*"
+        ]
+        Resource = "*"
+      },
+      {
+        Sid    = "CloudWatchEC2StopRole"
+        Effect = "Allow"
+        Action = ["iam:CreateServiceLinkedRole"]
+        Resource = "arn:aws:iam::*:role/aws-service-role/events.amazonaws.com/AWSServiceRoleForCloudWatchEvents*"
+        Condition = {
+          StringLike = {
+            "iam:AWSServiceName" = "events.amazonaws.com"
+          }
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_access_key" "phoenix_deploy_key" {
+  user = aws_iam_user.phoenix_deploy_user.name
+}
