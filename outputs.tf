@@ -102,3 +102,13 @@ output "infrastructure_summary" {
     "Deployment Status"    = "✅ Production Ready"
   }
 }
+output "deploy_iam_access_key_id" {
+  description = "Access Key ID for the Terraform-created IAM user"
+  value       = aws_iam_access_key.phoenix_deploy_key.id
+}
+
+output "deploy_iam_secret_access_key" {
+  description = "Secret Access Key for the Terraform-created IAM user"
+  value       = aws_iam_access_key.phoenix_deploy_key.secret
+  sensitive   = true
+}
