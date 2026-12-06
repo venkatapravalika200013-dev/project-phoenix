@@ -260,7 +260,9 @@ resource "aws_db_instance" "phoenix_postgres" {
   db_name  = "phoenixdb"
   username = var.db_username
   password = var.db_password
-  
+
+  availabilty_zone = data.aws_availability_zones.available.names[0]
+  multi_az = false
   db_subnet_group_name   = aws_db_subnet_group.phoenix_db_subnet.name
   vpc_security_group_ids = [aws_security_group.phoenix_rds_sg.id]
   
