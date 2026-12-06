@@ -343,7 +343,10 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu_high" {
   statistic           = "Average"
   threshold           = "80"
   alarm_description   = "Alert when RDS CPU exceeds 80%"
-  alarm_actions       = [aws_sns_topic.phoenix_notifications.arn]
+  alarm_actions       = [
+    "arn:aws:automate:${var.aws_region}:ec2:stop",
+    aws_sns_topic.phoenix_notifications.arn
+  ]
 
   dimensions = {
     DBInstanceIdentifier = aws_db_instance.phoenix_postgres.id
