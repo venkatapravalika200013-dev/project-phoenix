@@ -1,0 +1,5 @@
+aws_region      = "ap-south-1"
+db_password     = "YourStrongPassword123!"
+vnc_password    = "YourVncPass123"
+alert_email     = "your-email@example.com"
+public_key_path = "~/.ssh/phoenix-key.pub"
