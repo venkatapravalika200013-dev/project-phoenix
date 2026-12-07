@@ -325,7 +325,9 @@ resource "aws_cloudwatch_metric_alarm" "ec2_idle_stop" {
   statistic           = "Average"
   threshold           = "5"
   alarm_description   = "Stop EC2 instance when CPU utilization is below 5% for 10 minutes"
-  alarm_actions       = [aws_sns_topic.phoenix_notifications.arn]
+  alarm_actions       = [
+    "arn:aws:automate:${var.aws_region}:ec2:stop",
+    aws_sns_topic.phoenix_notifications.arn]
 
   dimensions = {
     InstanceId = aws_instance.phoenix_ec2.id
@@ -344,8 +346,7 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu_high" {
   threshold           = "80"
   alarm_description   = "Alert when RDS CPU exceeds 80%"
   alarm_actions       = [
-    "arn:aws:automate:${var.aws_region}:ec2:stop",
-    aws_sns_topic.phoenix_notifications.arn
+        aws_sns_topic.phoenix_notifications.arn
   ]
 
   dimensions = {
