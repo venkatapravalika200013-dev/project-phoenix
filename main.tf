@@ -261,7 +261,7 @@ resource "aws_db_instance" "phoenix_postgres" {
   username = var.db_username
   password = var.db_password
 
-  availabilty_zone = data.aws_availability_zones.available.names[0]
+  availability_zone = data.aws_availability_zones.available.names[0]
   multi_az = false
   db_subnet_group_name   = aws_db_subnet_group.phoenix_db_subnet.name
   vpc_security_group_ids = [aws_security_group.phoenix_rds_sg.id]
@@ -274,7 +274,7 @@ resource "aws_db_instance" "phoenix_postgres" {
   backup_window          = "03:00-04:00"
   maintenance_window     = "sun:04:00-sun:05:00"
   
-  enable_cloudwatch_logs_exports = ["postgresql"]
+  enabled_cloudwatch_logs_exports = ["postgresql"]
   deletion_protection    = false
   
   tags = {
