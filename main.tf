@@ -270,9 +270,7 @@ resource "aws_db_instance" "phoenix_postgres" {
   skip_final_snapshot    = false
   final_snapshot_identifier = "phoenix-db-final-snapshot-${formatdate("YYYY-MM-DD-hhmm", timestamp())}"
   
-  backup_retention_period = 7
-  backup_window          = "03:00-04:00"
-  maintenance_window     = "sun:04:00-sun:05:00"
+
   
   enabled_cloudwatch_logs_exports = ["postgresql"]
   deletion_protection    = false
