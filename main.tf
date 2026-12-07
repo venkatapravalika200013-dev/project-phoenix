@@ -251,7 +251,7 @@ resource "aws_db_subnet_group" "phoenix_db_subnet" {
 resource "aws_db_instance" "phoenix_postgres" {
   identifier            = "phoenix-postgres-db"
   engine                = "postgres"
-  engine_version        = "15.3"
+  engine_version        = "15.15"
   instance_class        = var.db_instance_type
   allocated_storage     = 20
   storage_type          = "gp3"
