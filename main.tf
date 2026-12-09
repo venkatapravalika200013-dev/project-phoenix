@@ -239,16 +239,7 @@ resource "aws_eip" "phoenix_eip" {
 # 4. RDS POSTGRESQL DATABASE
 # ============================================
 
-resource "aws_db_subnet_group" "phoenix_db_subnet" {
-  name       = "phoenix-db-subnet-group"
-  subnet_ids = [aws_subnet.phoenix_public.id, aws_subnet.phoenix_private.id]
-
-  tags = {
-    Name = "phoenix-db-subnet-group"
-  }
-}
-
-resource "aws_db_instance" "phoenix_postgres" {
+resource "aws_db_instance" "phoenix_db" {
   identifier            = "phoenix-postgres-db"
   engine                = "postgres"
   engine_version        = "15.15"
@@ -256,25 +247,26 @@ resource "aws_db_instance" "phoenix_postgres" {
   allocated_storage     = 20
   storage_type          = "gp3"
   storage_encrypted     = true
-  
+
   db_name  = "phoenixdb"
   username = var.db_username
   password = var.db_password
 
-  availability_zone = data.aws_availability_zones.available.names[0]
-  multi_az = false
+  availability_zone      = data.aws_availability_zones.available.name[0]
+  multi_az               = false
   db_subnet_group_name   = aws_db_subnet_group.phoenix_db_subnet.name
   vpc_security_group_ids = [aws_security_group.phoenix_rds_sg.id]
-  
-  publicly_accessible    = false
-  skip_final_snapshot    = false
-  final_snapshot_identifier = "phoenix-db-final-snapshot-${formatdate("YYYY-MM-DD-hhmm", timestamp())}"
-  
 
-  
+  publicly_accessible       = false
+  skip_final_snapshot       = false
+  final_snapshot_identifier = "phoenix-db-final-snapshot"
+
   enabled_cloudwatch_logs_exports = ["postgresql"]
-  deletion_protection    = false
-  
+  deletion_protection             = false
+  backup_retention_period         = 7
+  backup_window                   = "03:00-04:00"
+  copy_tags_to_snapshot           = true
+
   tags = {
     Name = "phoenix-postgres-db"
   }
@@ -350,7 +342,7 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu_high" {
   ]
 
   dimensions = {
-    DBInstanceIdentifier = aws_db_instance.phoenix_postgres.id
+    DBInstanceIdentifier = aws_db_instance.phoenix_db.id
   }
 }
 

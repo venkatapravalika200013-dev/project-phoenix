@@ -42,8 +42,8 @@ Project Phoenix is a complete AWS infrastructure simulation project demonstratin
 │  │  │ ┌───────────┐   │    │ ┌─────────────────────┐ │ │   │
 │  │  │ │   EC2     │   │    │ │   RDS PostgreSQL    │ │ │   │
 │  │  │ │ t3.micro  │   │    │ │ db.t3.micro         │ │ │   │
-│  │  │ │           │   │    │ │ (Single-AZ/ Multi -AZ Ready))   │ │ │   │
-│  │  │ │ XFCE/VNC  │   │    │ │ 7-day retention     │ │ │   │
+│  │  │ │           │   │    │ │ (Single-AZ)   │ │ │   │
+│  │  │ │ XFCE/VNC  │   │    │ │  │ │ │   │
 │  │  │ │ Docker    │   │    │ │ Encrypted Storage   │ │ │   │
 │  │  │ │ Terraform │   │    │ │ CloudWatch Logs     │ │ │   │
 │  │  │ │ Tools     │   │    │ │                     │ │ │   │
@@ -101,7 +101,6 @@ Project Phoenix is a complete AWS infrastructure simulation project demonstratin
 - Engine: **PostgreSQL 15.3**
 - Instance: **db.t3.micro** (free tier eligible)
 - Storage: 20GB gp3, encrypted
-- Backup: 7-day retention, automated snapshots
 - Logging: CloudWatch Logs export enabled
 - Security: VPC security group, no public access
 - Deployment: Single-AZ (cost-optimized for AWS Free Tier)
@@ -342,7 +341,6 @@ This project demonstrates:
 
 ✅ **Production Readiness:**
 - High availability patterns
-- Automated backups
 - Health monitoring
 - Incident alerting
 - Scalable architecture
